@@ -1,0 +1,32 @@
+#Load balancing
+import random
+
+class LoadBalancer:
+    def __init__(self, servers):
+        self.servers = servers
+        self.index = 0
+
+    # Round Robin Algorithm
+    def get_server(self):
+        server = self.servers[self.index]
+        self.index = (self.index + 1) % len(self.servers)
+        return server
+
+
+# Servers
+servers = ["Server 1", "Server 2", "Server 3"]
+
+# Clients
+clients = ["Client A", "Client B", "Client C", "Client D"]
+
+lb = LoadBalancer(servers)
+
+print("Load Balancer Simulation (Round Robin)")
+print("=" * 50)
+
+# Simulate requests
+for i in range(1, 11):
+    client = random.choice(clients)   # random client sends request
+    server = lb.get_server()
+
+    print(f"{client} sends Request {i} -> handled by {server}")
